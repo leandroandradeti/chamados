@@ -1,0 +1,55 @@
+# Environment Variables (⛔ NUNCA commitar)
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+!.env.*.example
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Uploads & Temporary Files
+uploads/
+.cache
+tmp/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Coverage & Test Reports
+coverage/
+.nyc_output/
+
+# Secrets & Keys (redundância para segurança)
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials.json
+
+# Backups e dumps locais de banco de dados
+*.bak
+*.dump
+*.sql.gz
+*.sqlite
+*.db

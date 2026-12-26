@@ -164,7 +164,7 @@ docs/               backlogs, encerramentos de sprint e screenshots
 
 ### 18. Frontend
 
-O roteador React contém login, dashboard, chamados, inventário, clientes e telas administrativas. O cliente HTTP usa `REACT_APP_API_URL` quando configurada; em desenvolvimento, o padrão aponta para `http://<host>:3001/api/v1`. O roteador não apresenta página para o módulo de conhecimento.
+O roteador React contém login, dashboard, chamados, inventário, clientes e telas administrativas. O cliente HTTP usa `VITE_API_URL` quando configurada; em desenvolvimento, o padrão aponta para `http://<host>:3001/api/v1`. O roteador não apresenta página para o módulo de conhecimento.
 
 ### 19. Backend
 
@@ -365,7 +365,7 @@ Frequência, retenção e responsáveis não estão definidos.
 | Login não funciona | Confirme `DEFAULT_ADMIN_EMAIL`/`DEFAULT_ADMIN_PASSWORD`, rode `seed` e use o e-mail configurado. |
 | `relation does not exist` | Crie o banco e aplique `database/schema.sql` antes de `migrate`/`seed`. |
 | Porta 3000/3001 ocupada | Identifique o processo que está usando a porta; evite encerrar processos sem confirmar o PID. |
-| Frontend não alcança API | Confirme backend em 3001 e veja `REACT_APP_API_URL`; no desenvolvimento o padrão é `/api/v1` no host local. |
+| Frontend não alcança API | Confirme backend em 3001 e veja `VITE_API_URL`; no desenvolvimento o padrão é `/api/v1` no host local. |
 | Sync falha com índice/tabela duplicada | Deixe `DB_SYNC` desligado e aplique schema/migrações de forma controlada. |
 | Login bloqueado ou 401 | Verifique JWT, estado do usuário, expiração e relógio do sistema. |
 

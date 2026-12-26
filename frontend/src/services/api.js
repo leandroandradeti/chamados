@@ -2,7 +2,7 @@ import axios from 'axios';
 import { isTokenExpired, useAuthStore } from '../store/authStore';
 
 const resolveApiBaseUrl = () => {
-  const configuredUrl = process.env.REACT_APP_API_URL;
+  const configuredUrl = import.meta.env.VITE_API_URL;
 
   const normalizeConfiguredApiUrl = (value) => {
     const trimmed = String(value || '').trim().replace(/\/+$/, '');
@@ -29,7 +29,7 @@ const resolveApiBaseUrl = () => {
   };
 
   if (!configuredUrl) {
-    if (process.env.NODE_ENV === 'development' && typeof window !== 'undefined') {
+    if (import.meta.env.DEV && typeof window !== 'undefined') {
       const host = window.location.hostname || 'localhost';
       return `http://${host}:3001/api/v1`;
     }

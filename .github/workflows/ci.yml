@@ -56,4 +56,4 @@ jobs:
         run: npm --prefix frontend run build
 
       - name: Run tests
-        run: npm --prefix frontend test -- --watchAll=false --passWithNoTests
+        run: npm --prefix frontend test

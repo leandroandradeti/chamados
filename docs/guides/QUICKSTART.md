@@ -58,7 +58,7 @@ npm --prefix frontend start
 - API: <http://localhost:3001/api/v1>
 - Health check: <http://localhost:3001/health>
 
-O frontend usa o host local e a porta 3001 por padrão. Para outra API, configure `REACT_APP_API_URL` antes de iniciar o frontend.
+O frontend usa o host local e a porta 3001 por padrão. Para outra API, configure `VITE_API_URL` antes de iniciar o frontend.
 
 ## Verificações
 

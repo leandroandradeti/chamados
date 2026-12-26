@@ -30,11 +30,6 @@
     "build": "vite build",
     "test": "vitest run --passWithNoTests"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app"
-    ]
-  },
   "browserslist": {
     "production": [
       ">0.2%",

@@ -123,7 +123,7 @@ Pendências conhecidas: cobertura automatizada ausente, estratégia de versão i
 
 ```text
 Navegador
-  └── React (Create React App)
+  └── React (Vite)
        └── API REST Express
             └── Sequelize
                  └── PostgreSQL

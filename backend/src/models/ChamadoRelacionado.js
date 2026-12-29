@@ -85,8 +85,8 @@ const ChamadoVinculoAtivo = sequelize.define('ChamadoVinculoAtivo', {
   ]
 });
 
-// ChamadoChecklist - Templates de checklist para tipos de chamado
-const ChamadoChecklist = sequelize.define('ChamadoChecklist', {
+// ModeloChecklistChamado - Estrutura de checklist para tipos de chamado
+const ModeloChecklistChamado = sequelize.define('ModeloChecklistChamado', {
   id: {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
@@ -122,8 +122,8 @@ const ChamadoChecklist = sequelize.define('ChamadoChecklist', {
   paranoid: true
 });
 
-// ChamadoChecklistExecucao - Execução de checklist em chamados
-const ChamadoChecklistExecucao = sequelize.define('ChamadoChecklistExecucao', {
+// ExecucaoModeloChecklist - Execução de checklist em chamados
+const ExecucaoModeloChecklist = sequelize.define('ExecucaoModeloChecklist', {
   id: {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
@@ -251,8 +251,8 @@ const FilaChamado = sequelize.define('FilaChamado', {
 module.exports = {
   ChamadoRelacionado,
   ChamadoVinculoAtivo,
-  ChamadoChecklist,
-  ChamadoChecklistExecucao,
+  ModeloChecklistChamado,
+  ExecucaoModeloChecklist,
   DistribuicaoAutomatica,
   FilaChamado
 };

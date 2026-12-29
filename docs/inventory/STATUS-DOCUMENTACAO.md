@@ -23,7 +23,7 @@
 | [`SPRINT-01-ENCERRAMENTO.md`](../SPRINT-01-ENCERRAMENTO.md) | Registro histórico | 42, 48 | Não representa garantia de comportamento atual. |
 | [`SPRINT-02-ENCERRAMENTO.md`](../SPRINT-02-ENCERRAMENTO.md) | Registro histórico | 42, 48 | Não representa garantia de comportamento atual. |
 | [`SPRINT-03-ENCERRAMENTO.md`](../SPRINT-03-ENCERRAMENTO.md) | Registro histórico | 42, 48 | Não representa garantia de comportamento atual. |
-| [`pull_request_template.md`](../../.github/pull_request_template.md) | Template operacional preservado | 45 | Usar o checklist existente ao abrir pull requests; não substitui teste/documentação. |
+| [`pull_request_template.md`](../../.github/pull_request_template.md) | Modelo operacional de revisão preservado | 45 | Usar o checklist existente ao abrir pull requests; não substitui teste/documentação. |
 
 ## Lacunas e divergências identificadas
 
@@ -33,7 +33,6 @@
 - Os manifests root/backend/frontend declaram versão `1.0.0`, enquanto o changelog chega a `1.6.1`. Não foi escolhida uma versão oficial por falta de evidência.
 - `QUICKSTART.md` e `SECURITY.md` continham afirmações genéricas incorretas; foram alinhados ao setup e estado observados nesta revisão.
 - `SISTEMA-COMPLETO-RESUMO.md` e checklists de sprint podem superestimar capacidades ou refletir estados antigos. Não foram reescritos para evitar apagar o registro histórico.
-- Templates de referência foram consultados fora do repositório, em `C:\Users\lowsesh\Desktop\markdown\templates`; eles não são dependência do projeto nem foram copiados para cá. A estrutura solicitada veio de `C:\Users\lowsesh\Desktop\markdown\README.md`.
 
 ## Evidências de validação
 

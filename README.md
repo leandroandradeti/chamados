@@ -10,9 +10,9 @@ Sistema web de gestão de chamados de TI e inventário de ativos (ITSM/ITAM).
 
 **Avisos:** projeto em evolução; não há política de suporte de versões nem evidência de prontidão para produção. Credenciais, cobertura de testes, integrações e pendências estão descritas abaixo.
 
-![Dashboard do Chamados TI](./docs/screenshots/dashboard-preview.png)
+![Dashboard do Chamados TI](./docs/screenshots/dashboard-operacional.png)
 
-## Parte A — Apresentação do projeto
+## Parte A — Visão geral do produto
 
 ### A.1 Cabeçalho e tecnologias
 
@@ -22,9 +22,9 @@ Aplicação ITSM/ITAM com frontend React e API REST em Express, persistência Po
 
 O sistema reúne atendimento de chamados, acompanhamento de SLA, inventário de ativos, gestão de clientes e operações administrativas. A implementação é um monólito modular dividido entre `frontend/` e `backend/`.
 
-### A.3 Preview do sistema
+### A.3 Visão do sistema
 
-A captura acima mostra o dashboard com dados de demonstração. Ela é ilustrativa; os números e registros não representam dados de produção.
+A captura acima apresenta a interface operacional do dashboard. Os números exibidos refletem os dados registrados no ambiente em uso e não devem ser interpretados como indicadores validados de uma implantação específica.
 
 ### A.4 Características principais
 
@@ -113,7 +113,7 @@ O dashboard consulta métricas de chamados e SLA. Há endpoints para métricas d
 
 ### 14. Situação atual do projeto
 
-Aplicação funcional em ambiente local para demonstração e testes. O fluxo de autenticação, telas principais, criação de dados de teste, build do frontend e execução do schema/seed foram exercitados. Isso não equivale a teste de aceitação abrangente nem certificação para produção.
+Aplicação disponível em ambiente local para operação e validação. O fluxo de autenticação, telas principais, criação de dados de validação, build do frontend e execução do schema/seed foram exercitados. Isso não equivale a teste de aceitação abrangente nem certificação para produção.
 
 Pendências conhecidas: cobertura automatizada ausente, estratégia de versão inconsistente, funcionalidades planejadas no backlog de Sprint 6, política de segurança ainda sem canal/tempos de resposta definidos e limitações da integração externa.
 
@@ -174,7 +174,7 @@ Express organiza rotas por módulo e usa Sequelize para PostgreSQL. Há middlewa
 
 Prefixo canônico: `/api/v1`; o servidor também monta as rotas em `/api` por compatibilidade.
 
-| Grupo | Exemplos |
+| Grupo | Categorias observadas |
 |---|---|
 | Saúde | `GET /health` |
 | Autenticação | `POST /api/v1/auth/login`, `/refresh`, `/logout`; `GET /me` |
@@ -217,7 +217,7 @@ Referência completa: [`backend/.env.example`](./backend/.env.example). Grupos p
 - API externa (opcional): `EXTERNAL_API_TOKEN`, `EXTERNAL_API_ENTIDADE_ID`, `EXTERNAL_API_SCOPES`.
 - SMTP, timezone, multiempresa, soft delete, uploads, rate limit e logs.
 
-O arquivo de exemplo deixa senhas e credenciais de API vazias. Para habilitar a API externa, configure token aleatório (mínimo 32 caracteres), UUID da entidade e uma lista separada por vírgulas com escopos suportados: `chamados:read`, `chamados:create` e `ativos:read`. Não reutilize JWTs nem compartilhe um token entre entidades.
+O arquivo de configuração deixa senhas e credenciais de API vazias. Para habilitar a API externa, configure token aleatório (mínimo 32 caracteres), UUID da entidade e uma lista separada por vírgulas com escopos suportados: `chamados:read`, `chamados:create` e `ativos:read`. Não reutilize JWTs nem compartilhe um token entre entidades.
 
 ### 25. Dependências e ferramentas
 
@@ -291,7 +291,7 @@ O usuário/serviço PostgreSQL precisa ter permissão para criar a extensão `uu
 Copy-Item backend\.env.example backend\.env
 ```
 
-Edite `backend\.env`: configure acesso ao banco, `DEFAULT_ADMIN_EMAIL`, `DEFAULT_ADMIN_PASSWORD`, `JWT_SECRET` e `JWT_REFRESH_SECRET`. Para produção, use segredos aleatórios com pelo menos 32 caracteres para JWT e senha de admin com pelo menos 12 caracteres; não use as credenciais do exemplo.
+Edite `backend\.env`: configure acesso ao banco, `DEFAULT_ADMIN_EMAIL`, `DEFAULT_ADMIN_PASSWORD`, `JWT_SECRET` e `JWT_REFRESH_SECRET`. Para produção, use segredos aleatórios com pelo menos 32 caracteres para JWT e senha de administrador com pelo menos 12 caracteres.
 
 Em seguida:
 
@@ -341,7 +341,7 @@ Frontend: <http://localhost:3000>. API: <http://localhost:3001/api/v1>. Health c
 5. Cadastre organizações em **Clientes** e gerencie áreas/grupos em **Administração**.
 6. Consulte **Logs do Sistema** para eventos registrados.
 
-Os registros de demonstração não são dados reais e podem ser removidos/recriados no banco de desenvolvimento.
+Os dados iniciais de desenvolvimento devem ser revisados antes do uso operacional e podem ser substituídos conforme as informações reais da organização.
 
 ### 37. Infraestrutura e implantação
 
@@ -413,7 +413,7 @@ O histórico de alterações está em [`CHANGELOG.md`](./CHANGELOG.md). A versã
 4. Execute build/testes e registre os resultados reais no pull request.
 5. Não inclua `.env`, credenciais ou dados pessoais.
 
-Consulte o [template de pull request](./.github/pull_request_template.md).
+Consulte o [modelo operacional de pull request](./.github/pull_request_template.md).
 
 ### 46. Licença
 

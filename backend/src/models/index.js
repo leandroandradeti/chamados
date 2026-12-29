@@ -27,11 +27,11 @@ const { ConhecimentoCategoria, ConhecimentoArtigo, ConhecimentoComentario } = re
 const { GrupoTecnico, GrupoTecnicoUsuario } = require('./GrupoTecnico');
 const Entidade = require('./Entidade');
 const { Session, LogAcesso, EmpresaConfiguracao } = require('./Session');
-const { ChamadoRelacionado, ChamadoVinculoAtivo, ChamadoChecklist, ChamadoChecklistExecucao, DistribuicaoAutomatica, FilaChamado } = require('./ChamadoRelacionado');
+const { ChamadoRelacionado, ChamadoVinculoAtivo, ModeloChecklistChamado, ExecucaoModeloChecklist, DistribuicaoAutomatica, FilaChamado } = require('./ChamadoRelacionado');
 const { SlaRegra, SlaEvento, CalendarioSla } = require('./SlaRegra');
 const { Servico, RelacionamentoAtivo, DependenciaServico } = require('./Servico');
 const { AtivoGarantia, LicencaAtribuicao, InstalacaoSoftware } = require('./AtivoGarantia');
-const { CampoCustomizadoOpcao, ConfiguracaoSistema, EmailSmtp, EmailTemplate, ListaDistribuicao } = require('./Configuracao');
+const { CampoCustomizadoOpcao, ConfiguracaoSistema, EmailSmtp, ModeloEmail, ListaDistribuicao } = require('./Configuracao');
 
 // === RELACIONAMENTOS ===
 
@@ -213,13 +213,13 @@ Chamado.hasMany(ChamadoVinculoAtivo, { as: 'vinculos_ativo', foreignKey: 'chamad
 Ativo.hasMany(ChamadoVinculoAtivo, { as: 'chamados_vinculados', foreignKey: 'ativo_id' });
 
 // Checklist
-ChamadoChecklist.belongsTo(ChamadoTipo, { as: 'tipo', foreignKey: 'tipo_id' });
-ChamadoTipo.hasMany(ChamadoChecklist, { as: 'checklists', foreignKey: 'tipo_id' });
+ModeloChecklistChamado.belongsTo(ChamadoTipo, { as: 'tipo', foreignKey: 'tipo_id' });
+ChamadoTipo.hasMany(ModeloChecklistChamado, { as: 'checklists', foreignKey: 'tipo_id' });
 
-ChamadoChecklistExecucao.belongsTo(Chamado, { as: 'chamado', foreignKey: 'chamado_id' });
-ChamadoChecklistExecucao.belongsTo(ChamadoChecklist, { as: 'checklist', foreignKey: 'checklist_id' });
-ChamadoChecklistExecucao.belongsTo(User, { as: 'usuario', foreignKey: 'usuario_id' });
-Chamado.hasMany(ChamadoChecklistExecucao, { as: 'checklist_execucao', foreignKey: 'chamado_id' });
+ExecucaoModeloChecklist.belongsTo(Chamado, { as: 'chamado', foreignKey: 'chamado_id' });
+ExecucaoModeloChecklist.belongsTo(ModeloChecklistChamado, { as: 'checklist', foreignKey: 'checklist_id' });
+ExecucaoModeloChecklist.belongsTo(User, { as: 'usuario', foreignKey: 'usuario_id' });
+Chamado.hasMany(ExecucaoModeloChecklist, { as: 'checklist_execucao', foreignKey: 'chamado_id' });
 
 // Filas de Chamados
 FilaChamado.belongsTo(AreaAtendimento, { as: 'area', foreignKey: 'area_id' });
@@ -337,8 +337,8 @@ module.exports = {
   EmpresaConfiguracao,
   ChamadoRelacionado,
   ChamadoVinculoAtivo,
-  ChamadoChecklist,
-  ChamadoChecklistExecucao,
+  ModeloChecklistChamado,
+  ExecucaoModeloChecklist,
   DistribuicaoAutomatica,
   FilaChamado,
   SlaRegra,
@@ -353,6 +353,6 @@ module.exports = {
   CampoCustomizadoOpcao,
   ConfiguracaoSistema,
   EmailSmtp,
-  EmailTemplate,
+  ModeloEmail,
   ListaDistribuicao
 };

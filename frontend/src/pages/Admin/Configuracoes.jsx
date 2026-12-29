@@ -150,7 +150,7 @@ function Configuracoes() {
                 name="smtp_host"
                 fullWidth
                 label="Servidor SMTP (host)"
-                placeholder="smtp.example.com"
+                placeholder="smtp.empresa.com.br"
                 value={form.smtp_host}
                 onChange={handleChange}
               />

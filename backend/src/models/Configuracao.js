@@ -128,8 +128,8 @@ const EmailSmtp = sequelize.define('EmailSmtp', {
   paranoid: true
 });
 
-// EmailTemplate - Templates de email
-const EmailTemplate = sequelize.define('EmailTemplate', {
+// ModeloEmail - Modelos de mensagens por e-mail
+const ModeloEmail = sequelize.define('ModeloEmail', {
   id: {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
@@ -212,6 +212,6 @@ module.exports = {
   CampoCustomizadoOpcao,
   ConfiguracaoSistema,
   EmailSmtp,
-  EmailTemplate,
+  ModeloEmail,
   ListaDistribuicao
 };

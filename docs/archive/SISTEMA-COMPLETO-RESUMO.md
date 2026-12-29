@@ -24,7 +24,7 @@
 **Relacionamentos de Chamados** (6):
 - ✅ `chamados_relacionados` - Pai/filho/duplicados
 - ✅ `chamados_vinculos_ativo` - Ativos afetados
-- ✅ `chamados_checklist` - Templates de checklist
+- ✅ `chamados_checklist` - Modelos de checklist
 - ✅ `chamado_checklist_execucao` - Execução
 - ✅ `distribuicao_automatica` - Regras de autoatribuição
 - ✅ `filas_chamados` - Filas customizáveis
@@ -48,7 +48,7 @@
 - ✅ `campos_customizados_opcoes` - Opções para campos
 - ✅ `configuracoes_sistema` - Configurações globais
 - ✅ `email_smtp` - Servidores SMTP
-- ✅ `email_templates` - Templates de email
+- ✅ `email_templates` - Modelos de mensagens por e-mail
 - ✅ `listas_distribuicao` - Grupos de email
 
 **Já existentes da v1.1** (14):
@@ -102,8 +102,8 @@
 2. **[ChamadoRelacionado.js](../../backend/src/models/ChamadoRelacionado.js)** ✅
    - ChamadoRelacionado (relacionamentos)
    - ChamadoVinculoAtivo (ativos afetados)
-   - ChamadoChecklist (templates)
-   - ChamadoChecklistExecucao (execução)
+   - ModeloChecklistChamado (modelos)
+   - ExecucaoModeloChecklist (execução)
    - DistribuicaoAutomatica (regras)
    - FilaChamado (filas)
 
@@ -126,7 +126,7 @@
    - CampoCustomizadoOpcao (opções)
    - ConfiguracaoSistema (settings)
    - EmailSmtp (SMTP)
-   - EmailTemplate (templates)
+   - ModeloEmail (modelos)
    - ListaDistribuicao (grupos email)
 
 7. **Modelos v1.1 já existentes** (7):
@@ -295,7 +295,7 @@ trigger_log_changes()        -- Registra TODAS mudanças em logs_sistema
 - Campos customizados com opções
 - Configurações globais do sistema
 - Múltiplos servidores SMTP
-- Templates de email com variáveis
+- Modelos de e-mail com variáveis
 - Listas de distribuição
 
 ### ✅ Multi-Tenant Completo

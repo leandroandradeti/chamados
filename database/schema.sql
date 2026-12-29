@@ -914,7 +914,7 @@ CREATE TABLE chamados_vinculos_ativo (
     UNIQUE(chamado_id, ativo_id)
 );
 
--- Templates de checklist para tipos de chamado
+-- Modelos de checklist para tipos de chamado
 CREATE TABLE chamados_checklist (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     tipo_id UUID NOT NULL REFERENCES chamado_tipos(id) ON DELETE CASCADE,
@@ -1136,7 +1136,7 @@ CREATE TABLE email_smtp (
     deleted_at TIMESTAMP
 );
 
--- Templates de email
+-- Modelos de mensagens por e-mail
 CREATE TABLE email_templates (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     codigo VARCHAR(100) NOT NULL UNIQUE,
@@ -1209,7 +1209,7 @@ CREATE INDEX idx_rel_ativos_destino ON relacionamentos_ativos(ativo_destino_id);
 CREATE INDEX idx_dep_servicos_origem ON dependencias_servicos(servico_origem_id);
 CREATE INDEX idx_dep_servicos_destino ON dependencias_servicos(servico_destino_id);
 
--- Email templates
+-- Índices dos modelos de mensagens por e-mail
 CREATE INDEX idx_email_templates_codigo ON email_templates(codigo);
 CREATE INDEX idx_email_templates_tipo ON email_templates(tipo);
 
